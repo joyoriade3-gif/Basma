@@ -54,7 +54,6 @@ const ErrorPage = () => {
             </button>
           </div>
 
-          {/* Quick Links / Suggestions */}
           <div className="mt-16 pt-8 border-t border-[#4A040E]/10">
             <p className="text-xs uppercase tracking-[0.2em] text-[#D4AF37] mb-6">
               Popular Categories

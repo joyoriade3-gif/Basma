@@ -6,7 +6,10 @@ import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 
 const filters = ['All', 'Panties', 'Bralettes', 'Male Boxers', 'Shorts', 'Nightwear', 'Waist Beads'];
+
+// Your product data remains the same
 const products = [
+
   // --- BRALETTES ---
   { id: 1, name: "Women White Lace Bra Set", price: 12500, badge: "Best Seller", tag: "Bralettes", image: "https://images.pexels.com/photos/9132316/pexels-photo-9132316.jpeg" },
   { id: 2, name: "Black Embroidery Bralette", price: 13000, badge: "Best Seller", tag: "Bralettes", image: "https://images.pexels.com/photos/11345542/pexels-photo-11345542.jpeg" },
@@ -74,24 +77,22 @@ const products = [
   { id: 55, name: "Cotton Boxer Shorts", price: 7500, tag: "Shorts", image: "https://images.unsplash.com/photo-1615292215322-84c7b9ec441b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Q290dG9uJTIwQm94ZXIlMjBTaG9ydHN8ZW58MHx8MHx8fDA%3D" },
   { id: 56, name: "Summer Breeze Shorts", price: 11000, tag: "Shorts", image: "https://images.pexels.com/photos/12757903/pexels-photo-12757903.jpeg" },
   { id: 57, name: "Beach Ready Shorts", price: 13000, tag: "Shorts", image: "https://images.pexels.com/photos/16375645/pexels-photo-16375645.jpeg" }
+
 ];
 
-  const ProductCard = ({ product }) => {
-
+const ProductCard = ({ product }) => {
   const { addToCart } = useCart();
-
   const { toggleWishlist, isInWishlist } = useWishlist();
-
   const wished = isInWishlist(product.id);
 
   return (
-    <div
-      className="group cursor-pointer flex flex-col"
-    >
-      <div className="relative w-full aspect-3/4 overflow-hidden rounded-2xl bg-[#F9E6E6]">
+    <div className="group cursor-pointer flex flex-col">
+      <div className="relative w-full aspect-[3/4] overflow-hidden rounded-2xl bg-[#F9E6E6]">
+        {/* ADDED: loading="lazy" for better speed */}
         <img
           src={product.image}
           alt={product.name}
+          loading="lazy"
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
 
@@ -101,7 +102,7 @@ const products = [
               {product.badge}
             </span>
           ) : (
-            <div /> 
+            <div />
           )}
           <div className="flex flex-col items-end gap-2">
             <button
@@ -113,28 +114,30 @@ const products = [
             >
               <Heart
                 size={14}
-                className={
-                  wished
-                    ? 'fill-[#4A040E] text-[#4A040E]'
-                    : 'text-[#4A040E]'
-                }
+                className={wished ? 'fill-[#4A040E] text-[#4A040E]' : 'text-[#4A040E]'}
               />
             </button>
+          </div>
+        </div>
+
+        {/* FIXED: Mobile visible by default, Desktop visible on hover */}
+        <div className="absolute bottom-0 left-0 right-0 px-3 pb-3 
+                        opacity-100 translate-y-0 
+                        md:opacity-0 md:translate-y-4 md:group-hover:translate-y-0 md:group-hover:opacity-100 
+                        transition-all duration-300">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              addToCart(product);
+            }}
+            className="w-full flex items-center justify-center gap-2 bg-[#4A040E] text-white text-xs font-semibold tracking-wide py-2.5 rounded-xl hover:bg-[#6b0515] transition-colors duration-200 shadow-lg"
+          >
+            <ShoppingBag size={13} />
+            Add to Cart
+          </button>
         </div>
       </div>
-          <div className="absolute bottom-0 left-0 right-0 px-3 pb-3 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                addToCart(product);
-              }}
-              className="w-full flex items-center justify-center gap-2 bg-[#4A040E] text-white text-xs font-semibold tracking-wide py-2.5 rounded-xl hover:bg-[#6b0515] transition-colors duration-200 shadow-lg"
-            >
-              <ShoppingBag size={13} />
-              Add to Cart
-            </button>
-          </div>
-      </div>
+      
       <div className="mt-3 px-1">
         <div className="flex items-start justify-between gap-2">
           <p className="text-sm font-semibold text-[#1a1a1a] leading-snug">{product.name}</p>
@@ -146,15 +149,9 @@ const products = [
 };
 
 const ShopPage = () => {
-
   useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: 'smooth'
-    });
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
   }, []);
-
 
   const [activeFilter, setActiveFilter] = useState('All');
 
