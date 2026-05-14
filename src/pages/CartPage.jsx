@@ -89,8 +89,8 @@ const CartPage = () => {
             <div className="space-y-3">
               {cartItems.map((item) => (
                 <div key={item.id} className="bg-white rounded-2xl p-2.5 shadow-sm border border-[#F9E6E6] flex gap-3">
-                  <div className="w-14 h-14 bg-[#F9E6E6] rounded-lg overflow-hidden shrink-0">
-                    <img src={item.images[0]} alt={item.name} className="w-full h-full object-cover" />
+                  <div className="w-14 h-14 bg-[#F9E6E6] rounded-lg overflow-hidden shrink-0">s
+                    <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
                   </div>
                   <div className="flex-1 flex flex-col justify-between">
                     <div className="flex justify-between items-start">
