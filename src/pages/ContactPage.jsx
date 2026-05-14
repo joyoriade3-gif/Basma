@@ -7,23 +7,10 @@ import Footer from '../components/Footer';
 const ContactPage = () => {
 
   useEffect(() => {
-    const savedPosition = sessionStorage.getItem('contactPageScrollPos');
-    if (savedPosition) {
-      window.scrollTo({
-        top: parseInt(savedPosition),
-        behavior: 'smooth'
-      });
-    }
-
-    const saveScrollPosition = () => {
-      sessionStorage.setItem('contactPageScrollPos', window.scrollY.toString());
-    };
-
-    window.addEventListener('beforeunload', saveScrollPosition);
-
-    return () => {
-      window.removeEventListener('beforeunload', saveScrollPosition);
-    };
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
   }, []);
 
   const WHATSAPP_NUMBER = "2348159748050";
@@ -103,7 +90,6 @@ const ContactPage = () => {
               <Phone size={16} className="text-[#4A040E]/20 group-hover:text-[#4A040E]/50 transition-colors" />
             </a>
 
-            {/* WhatsApp - Full Width */}
             <a 
               href={`https://wa.me/2348159748050`} 
               target="_blank" 
@@ -122,7 +108,6 @@ const ContactPage = () => {
               <MessageCircle size={16} className="text-[#25D366]/30 group-hover:text-[#25D366]/60 transition-colors" />
             </a>
 
-            {/* Social Grid - Stacks on mobile, 2 columns on sm screens (640px+) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               <a
                 href="https://instagram.com/basmaintimates"

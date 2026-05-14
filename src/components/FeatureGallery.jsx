@@ -39,7 +39,7 @@ const FeatureGallery = () => {
     {
       id: 5,
       name: "Lace Essentials",
-      img: "https://images.unsplash.com/photo-1618244972963-dbee1a7edc95?q=80&w=1200",
+      img: "https://images.pexels.com/photos/4960267/pexels-photo-4960267.jpeg",
       className: "md:col-span-1 md:row-span-1"
     },
 
