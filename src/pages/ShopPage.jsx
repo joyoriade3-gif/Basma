@@ -87,7 +87,7 @@ const ProductCard = ({ product }) => {
 
   return (
     <div className="group cursor-pointer flex flex-col">
-      <div className="relative w-full aspect-[3/4] overflow-hidden rounded-2xl bg-[#F9E6E6]">
+      <div className="relative w-full aspect-3/4 overflow-hidden rounded-2xl bg-[#F9E6E6]">
         {/* ADDED: loading="lazy" for better speed */}
         <img
           src={product.image}
